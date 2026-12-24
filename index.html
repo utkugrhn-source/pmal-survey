@@ -2391,6 +2391,8 @@ function LikertScale({
   }, labels.map((label, i) => /*#__PURE__*/React.createElement("button", {
     key: i,
     onClick: () => onChange(i + 1),
+    // Russian words are too long for the default width on phones
+    style: labels === T.ru.likert ? { minWidth: '6rem' } : undefined,
     className: `flex-1 min-w-14 px-1 py-3 rounded-lg text-xs font-medium border transition-all duration-200 ${value === i + 1 ? 'bg-amber-500 text-white border-amber-600 shadow-md scale-105' : 'bg-white text-gray-600 border-gray-200 hover:border-amber-300 hover:bg-amber-50'}`
   }, label)));
 }
