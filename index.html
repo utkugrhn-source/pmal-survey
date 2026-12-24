@@ -2422,16 +2422,16 @@ function computeSectionCompletion(answers) {
   });
 
   // Case sections: each case requires <prefix>_fix at minimum. If fix === 'yes',
-  // also requires position, approach, technique, and (if hasSequence) sequence.
+  // also requires every sub-question shown (position, approach, technique, sequence, comorbidity).
   const caseReqs = (c, answers) => {
     const ids = [`${c.prefix}_fix`];
-    // We need to detect "yes" regardless of language. Answer is stored as the
-    // localized string; read both TR and EN translations.
+    // Answer is stored as the localized string, so "yes" is matched in every
+    // language; every sub-question shown after "yes" is then required.
     const fixAns = answers[`${c.prefix}_fix`];
-    const yesTR = 'Evet', yesEN = 'Yes';
-    if (fixAns === yesTR || fixAns === yesEN || fixAns === T.fr.fix_yes || fixAns === T.ru.fix_yes) {
+    if (fixAns && Object.values(T).some(t => t.fix_yes === fixAns)) {
       ids.push(`${c.prefix}_position`, `${c.prefix}_approach`, `${c.prefix}_technique`);
       if (c.hasSequence) ids.push(`${c.prefix}_sequence`);
+      if (c.hasComorbidQ) ids.push(`${c.prefix}_comorbid_modify`);
     }
     return ids;
   };
