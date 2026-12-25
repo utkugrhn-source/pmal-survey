@@ -1,5 +1,16 @@
 {
   "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/ct/list", "destination": "https://pmal-r2-api.utkugrhn.workers.dev/" },
+    { "source": "/ct/file/:path*", "destination": "https://pmal-r2-api.utkugrhn.workers.dev/file/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/ct/file/:path*",
+      "headers": [
+        { "key": "x-vercel-enable-rewrite-caching", "value": "1" },
+        { "key": "CDN-Cache-Control", "value": "max-age=2592000" }
+      ]
+    }
   ]
 }
